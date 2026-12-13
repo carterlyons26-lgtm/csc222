@@ -7,9 +7,9 @@ Fraction::Fraction() {
     denominator = 1;
 }
 
-Fraction::Fraction(int numerator, int denom){
-    numerator = 3;
-    denominator = 4;
+Fraction::Fraction(int num, int deno){
+    numerator = num;
+    denominator = deno;
    
 }
 
@@ -19,4 +19,11 @@ Fraction::Fraction(const string& frac_str){
     string den = frac_str.substr(front_slash + 1);
     numerator = stoi(num);
     denominator = stoi(den);
+}
+
+Fraction::i_to_s(int num, int deno){
+    string fraction = "";
+    fraction += to_string(num);
+    fraction += "/";
+    fraction += to_string(deno);
 }
