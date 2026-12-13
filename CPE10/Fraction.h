@@ -9,4 +9,5 @@ struct Fraction {
         
         Fraction();
         Fraction(int num, int deno);
+        Fraction(const string& frac_str);
 };
