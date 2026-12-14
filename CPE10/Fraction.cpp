@@ -31,5 +31,13 @@ Fraction::to_string(int num, int deno){
 }
 
 Fraction::reduce(Fraction& frac){
-    numerator = 0;
-    denominator = 0;
+     if (den < 0) {
+            num = -num;
+            den = -den;
+        }
+
+        
+        int common = std::gcd(num, den);
+        numerator = num / common;
+        denominator = den / common;
+    }
