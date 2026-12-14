@@ -1,20 +1,30 @@
+#ifndef FRACTION_H
+#define FRACTION_H
+
 #include <string>
 using namespace std;
 
+int gcd(int a, int b);
 
-struct Fraction {
-    public:
-        int numerator;
-        int denominator;
-        
-        Fraction();
-        Fraction(int num, int deno);
-        Fraction(const string& frac_str);
+class Fraction {
+public:
+    int numerator;
+    int denominator;
 
-        string to_string(int num, int deno) const;
+    Fraction();
+    Fraction(int n);
+    Fraction(int n, int d);
+    Fraction(string s);
 
+    string to_string();
 
-    private:
-        static void reduce(Fraction& frac);
-        double value() const;
+    bool operator==(const Fraction& other) const;
+    bool operator!=(const Fraction& other) const;
+    bool operator>(const Fraction& other) const;
+    bool operator<(const Fraction& other) const;
+    bool operator>=(const Fraction& other) const;
+    bool operator<=(const Fraction& other) const;
 };
+
+
+
