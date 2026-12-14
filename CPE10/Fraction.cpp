@@ -43,6 +43,7 @@ Fraction::reduce(Fraction& frac){
     }
 
 Fraction::render(){
-    numerator = 0;
-    denominator = 0;
+     if (denominator == 1) {
+            return std::to_string(numerator);
+        }
 }
