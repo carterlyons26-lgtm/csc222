@@ -46,3 +46,34 @@ TEST_CASE("Test integer Fractions render properly") {
     Fraction f2(18, 3);
     CHECK(f2.to_string() == "6");
 }
+
+TEST_CASE("Test can construct Fraction from integer") {
+    Fraction f1(5);
+    CHECK(f1.numerator == 5);
+    CHECK(f1.denominator == 1);
+    Fraction f1(42);
+    CHECK(f1.numerator == 42);
+    CHECK(f1.denominator == 1);
+}
+
+TEST_CASE("Test string constructor with integers") {
+    Fraction f1("15");
+    CHECK(f1.numerator == 15);
+    CHECK(f1.denominator == 1);
+    Fraction f2("42");
+    CHECK(f2.numerator == 42);
+    CHECK(f2.denominator == 1);
+}
+
+TEST_CASE("Test comparison operators for Fractions") {
+    Fraction f1(1, 4);
+    Fraction f2(3, 4);
+    Fraction f3(2, 5);
+    Fraction f4(6, 8);
+    CHECK((f2 > f1) == true);
+    CHECK((f2 == f4) == true);
+    CHECK((f1 < f3) == true);
+    CHECK((f3 != f2) == true);
+    CHECK((f4 >= f1) == true);
+    CHECK((f4 <= f2) == true);
+}
