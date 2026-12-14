@@ -41,3 +41,8 @@ Fraction::reduce(Fraction& frac){
         numerator = num / common;
         denominator = den / common;
     }
+
+Fraction::render(){
+    numerator = 0;
+    denominator = 0;
+}
