@@ -1,3 +1,5 @@
+#include <numeric>
+#include <string>
 #include "Fraction.h"
 using namespace std;
 
@@ -21,9 +23,13 @@ Fraction::Fraction(const string& frac_str){
     denominator = stoi(den);
 }
 
-Fraction::i_to_s(int num, int deno){
+Fraction::to_string(int num, int deno){
     string fraction = "";
     fraction += to_string(num);
     fraction += "/";
     fraction += to_string(deno);
 }
+
+Fraction::reduce(Fraction& frac){
+    numerator = 0;
+    denominator = 0;

@@ -11,6 +11,10 @@ struct Fraction {
         Fraction(int num, int deno);
         Fraction(const string& frac_str);
 
-        string i_to_s(int num, int deno) const;
+        string to_string(int num, int deno) const;
 
+
+    private:
+        static void reduce(Fraction& frac);
+        double value() const;
 };
